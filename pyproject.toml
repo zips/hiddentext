@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hiddentext"
+version = "0.1.0"
+description = "Find and remove invisible Unicode in text before it reaches an LLM: zero-width characters, direction overrides and smuggled tag characters."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+hiddentext = "hiddentext:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["hiddentext"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
